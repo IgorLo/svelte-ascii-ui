@@ -58,7 +58,7 @@ npm pack
 npm install /absolute/path/to/svelte-ascii-ui-0.4.0.tgz
 ```
 
-Use Svelte 5.57 or later. Svelte is a peer dependency. There are no other runtime dependencies; Build, Storybook and test tools are development-only. The optional Monocraft font is bundled locally; no font package is required.
+Use Svelte 5.57 or later. Svelte is a peer dependency. RichTextEditor uses Tiptap as a runtime dependency; build, Storybook and test tools are development-only. The optional Monocraft font is bundled locally; no font package is required.
 
 ```svelte
 <script lang="ts">

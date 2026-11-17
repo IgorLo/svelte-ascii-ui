@@ -10,7 +10,7 @@ Public imports come from `svelte-ascii-ui`. Wrap the application or a section in
 | Feedback | Loader, Progress, Skeleton, Badge, Alert, Toast, EmptyState, DataState |
 | Overlays | Dialog, Drawer, Tooltip, Popover, DropdownMenu, ContextMenu |
 | Navigation | Tabs, Breadcrumbs, Pagination, Accordion, Collapsible, Toolbar |
-| Content | Article, Quote, Callout, Figure |
+| Content | Article, Quote, Callout, Figure, RichTextEditor |
 | Media | MusicPlayer |
 | Effects | Background; createSineWaves and createAmbientWaves factories |
 
@@ -26,12 +26,18 @@ Public imports come from `svelte-ascii-ui`. Wrap the application or a section in
 - Dialog/Drawer use `bind:open`, a required accessible title and header/body/footer snippets. Window size is separate from control size.
 - Figure has an optional expanded image dialog. Article's width is owned by the page; the demo limits it for readability.
 - Loader is decorative: put a text status or `aria-busy` on the loading region. Skeleton is hidden from assistive technology for the same reason.
-- Command palette and editor are composed examples, not additional monolithic dependencies.
+- Command palette and the form editor are composed examples. RichTextEditor is a reusable Tiptap-backed component; the host owns persistence and image processing.
 - Theme owns semantic colors and frame tokens. Snippets and callbacks are edited in code; serializable props have Storybook Controls.
 
 ## Deliberately excluded
 
 The current version does not include tables, drop zones, upload queues, galleries, specialized date/color inputs, clipboard/code-block tools or resizable-pane controllers. FileInput handles file selection; Figure handles images with optional expansion.
+
+## Rich text editor
+
+`RichTextEditor` emits `{ version: 1, document }` through `onChange`. The editor uses its `value` as initial content; remount it when selecting a different document, for example with a keyed block. The `onImages(files)` callback is supplied by the host and returns processed image sources in the same order. The host validates and persists those sources, handles retries, and may use `onPendingChange` to prevent navigation while processing is unfinished. Each image is a `figureImage` block with an editable caption; the caption is part of that block's document content. File selection and drop are supported. The editor does not upload or save content.
+
+The host must only render trusted or sanitized documents and validate link and image URLs before publication. Existing documents and future versions need an explicit migration contract; this increment only handles version 1. Accessibility on physical mobile devices and screen readers is not yet established. See Storybook **Content / RichTextEditor**.
 
 ## Verification
 
