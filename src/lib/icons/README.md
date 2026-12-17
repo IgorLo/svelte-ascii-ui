@@ -5,3 +5,4 @@ Six original 24×24 SVG paths from [Pixelarticons](https://github.com/halfmage/p
 MIT © 2019 Gerrit Halfmann. The full notice is included in [LICENSE-Pixelarticons.txt](LICENSE-Pixelarticons.txt). No paid icon variants or runtime icon package are used.
 
 The separate 12×12 editor paths in the same module are original library artwork. Redo and down mirror undo and up respectively.
+The 16×16 reply arrow is original library artwork.

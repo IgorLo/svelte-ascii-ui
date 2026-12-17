@@ -10,3 +10,6 @@ export const Large: Story = { args: { size: 'l' } };
 export const WithIcon: Story = { args: { label: 'Создать подборку', icon: 'plus' } };
 export const Refresh: Story = { args: { label: 'Обновить данные', icon: 'refresh' } };
 export const Raised: Story = { args: { label: 'Сохранить', variant: 'primary', raised: true } };
+export const RaisedSecondary: Story = { args: { label: 'Отмена', raised: true } };
+export const RaisedSmall: Story = { args: { ...RaisedSecondary.args, size: 's' } };
+export const RaisedLarge: Story = { args: { ...RaisedSecondary.args, size: 'l' } };

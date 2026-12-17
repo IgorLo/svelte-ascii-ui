@@ -22,14 +22,15 @@ test('raised styling is opt-in and does not add depth to disabled controls', asy
   const view = render(Button, { label: 'Save', variant: 'primary' });
   const button = screen.getByRole('button');
   button.parentElement?.classList.add('ascii-theme');
-  expect(getComputedStyle(button).boxShadow).toBe('none');
+  expect(getComputedStyle(button, '::before').boxShadow).toBe('none');
   await view.rerender({ raised: true });
-  expect(getComputedStyle(button).boxShadow).toContain('3px');
-  const face = getComputedStyle(button).backgroundColor;
+  expect(getComputedStyle(button, '::before').boxShadow).toContain('3px');
+  const face = getComputedStyle(button, '::before').backgroundColor;
+  expect(face).not.toBe('rgba(0, 0, 0, 0)');
   button.focus();
-  expect(getComputedStyle(button).backgroundColor).toBe(face);
+  expect(getComputedStyle(button, '::before').backgroundColor).toBe(face);
   await view.rerender({ disabled: true });
-  expect(getComputedStyle(button).boxShadow).toBe('none');
+  expect(getComputedStyle(button, '::before').boxShadow).toBe('none');
 });
 
 test('editor icons use a crisp grid with mirrored directional pairs', async () => {
@@ -44,4 +45,22 @@ test('editor icons use a crisp grid with mirrored directional pairs', async () =
   await view.rerender({ name: 'info' });
   expect(svg.getAttribute('viewBox')).toBe('0 0 24 24');
   expect(path()?.hasAttribute('transform')).toBe(false);
+});
+
+test('raised secondary actions keep a transparent face at each compact size', async () => {
+  const view = render(Button, { label: 'Cancel', raised: true });
+  const button = screen.getByRole('button');
+  button.parentElement?.classList.add('ascii-theme');
+  for (const [size, height] of [['s', 26], ['m', 32], ['l', 39]] as const) {
+    await view.rerender({ size });
+    expect(getComputedStyle(button).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    expect(button.offsetHeight).toBe(matchMedia('(pointer: coarse)').matches ? 44 : height);
+  }
+});
+
+test('large avatar has a second step and supports custom initials', async () => {
+  render(Avatar, { size: 'l', name: 'Kim Lee', fallback: { initials: 'KL', background: '#ffaf7c', color: '#171313' } });
+  const avatar = screen.getByRole('img', { name: 'Kim Lee' });
+  expect(avatar.textContent?.trim()).toBe('KL');
+  expect(getComputedStyle(avatar).clipPath.split(',')).toHaveLength(20);
 });

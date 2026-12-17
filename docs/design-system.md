@@ -112,7 +112,7 @@ Marquee and reel movement follow playback and respect reduced motion. The reel i
 
 ### Writing and discussion
 
-- Keep secondary formatting controls flat. Reserve a raised Button for a prominent action. Its face follows the variant color and its three-pixel shadow needs clearance below the control. Disabled and loading states lose the shadow.
-- Avatar uses a cropped square with stepped corners and a single initial as fallback. S, M and L measure 24, 32 and 48 CSS pixels. Use the same size for equivalent identities in a list.
-- Separate Comment frames with space. A dashed accent rule marks a quoted source, including unavailable text. The author inherits the text font unless the host sets `--comment-author-font` on Theme. Highlight a new reply once, with a discrete change under reduced motion.
+- Keep secondary formatting controls flat. Raised default buttons have transparent faces with fine dashes and two opposite corner dots. Raised primary and danger buttons have solid faces. Allow three pixels below for the shadow. S, M and L faces start at 26, 32 and 39 CSS pixels. Coarse pointers get a minimum 44-pixel target around each face. Disabled and loading states lose the shadow.
+- Avatar uses a cropped square with stepped corners and a single initial as fallback. S, M and L measure 24, 32 and 48 CSS pixels. L uses two pixel steps at each corner. Use the same size for equivalent identities in a list.
+- Separate Comment frames with space for the two small corner crosses. Keep the optional reply action on the author row. A dashed accent rule marks a quoted source, including unavailable text. The author inherits the text font unless the host sets `--comment-author-font` on Theme. Highlight a new reply once, with a discrete change under reduced motion.
 - Keep image controls adjacent to the image and toolbar labels accessible when only icons are visible. Leave horizontal scrolling available on touch screens and avoid overlapping the compact bar with application navigation.

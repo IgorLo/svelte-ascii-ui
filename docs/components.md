@@ -17,7 +17,7 @@ Public imports come from `svelte-ascii-ui`. Wrap the application or a section in
 ## Composition and state ownership
 
 - Components with a control `size` support `s`, `m`, `l`. Pass matching sizes to related controls; defaults remain component-owned. Dialog/Drawer window sizes and Article typography are separate.
-- Button `icon`/`iconEnd` accept an exported `IconName` (including writing and image controls) or a Svelte snippet. IconButton accepts an `icon` name and requires its accessible `label`. Custom `children` and `glyph` still work. Icon is decorative by default. Supply `label` when it independently conveys information. Opt into the solid, shadowed primary action with `<Button variant="primary" raised label="Save" />`.
+- Button `icon`/`iconEnd` accept an exported `IconName` (including writing and image controls) or a Svelte snippet. IconButton accepts an `icon` name and requires its accessible `label`. Custom `children` and `glyph` still work. Icon is decorative by default. Supply `label` when it independently conveys information. Use raised for a compact outlined secondary button. Opt into the solid, shadowed primary action with `<Button variant="primary" raised label="Save" />`.
 
 - `bind:value` controls inputs and selection; checkboxes and switches use `bind:checked`. Checkbox also supports `bind:indeterminate`.
 - Range has independent `bind:lower` and `bind:upper` values. Progress takes a normalized 0–1 value.
@@ -112,6 +112,6 @@ Use `toolbar="compact"` for a sticky icon bar (bottom through 760px, top above t
 
 ## Discussion
 
-Use `Avatar` with a name and optional image URL. A missing or failed image falls back to the initial. Set `decorative` beside a visible name. Wrap the component in the appropriate link or button when it opens a profile.
+Use `Avatar` with a name and optional image URL. A missing or failed image falls back to the initial. For colored initials supply a fallback object with background, contrasting color and optional initials (one or two characters). Set `decorative` beside a visible name. Wrap the component in the appropriate link or button when it opens a profile.
 
-`Comment` presents one message. Supply the author, a localized time, optional machine-readable datetime, content and an optional actions snippet. For replies pass a short quote with an optional author and a local fragment href pointing to the original message. For unavailable originals pass only the explanatory text. Use `highlighted` for a newly inserted message. The application owns focus, scrolling, reply state, permissions, moderation and posting. See **Content / Comment** for examples.
+`Comment` presents one message. Supply the author, a localized time, optional machine-readable datetime, content and an optional actions snippet for footer controls. Pass a reply object with label, onclick and optional expanded state to render the header action. Use fallback as on Avatar. For replies pass a short quote with an optional author and a local fragment href pointing to the original message. For unavailable originals pass only the explanatory text. Use `highlighted` for a newly inserted message. The application owns focus, scrolling, reply state, permissions, moderation and posting. See **Content / Comment** for examples.

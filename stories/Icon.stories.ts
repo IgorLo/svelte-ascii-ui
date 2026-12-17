@@ -18,3 +18,4 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const Decorative: Story = { args: { label: undefined } };
 export const Editor: Story = { args: { name: 'bold', label: 'Bold' } };
+export const Reply: Story = { args: { name: 'reply', label: 'Reply' } };

@@ -14,23 +14,63 @@
 </button>
 <style>.button-icon{display:inline-grid;place-items:center;inline-size:var(--icon-size,18px);block-size:var(--icon-size,18px);flex:none;font-family:var(--art-font);font-variant-east-asian:normal;line-height:1}.button-icon :global(svg){display:block;width:100%;height:100%}
   .aui-button[data-raised][data-variant] {
-    --face: var(--text);
-    color: var(--bg);
-    background: var(--face);
-    border-image: none;
+    --face: var(--accent);
+    --rim: color-mix(in srgb,var(--muted) 80%,transparent);
+    --floor: color-mix(in srgb,var(--rim) 48%,transparent);
+    --height: 32px;
+    --lift: 2px;
+    position: relative;
+    isolation: isolate;
+    border: 0;
+    padding: 0 11px;
+    font-size: 13px;
+    line-height: 1.35;
+    min-height: var(--height);
+    background: transparent;
+    color: var(--text);
   }
-  .aui-button[data-raised][data-variant=primary] { --face: var(--accent); }
+  .aui-button[data-raised][data-size=s] { --height: 26px; padding-inline: 8px; font-size: 12px; }
+  .aui-button[data-raised][data-size=l] { --height: 39px; padding-inline: 15px; }
+  .aui-button[data-raised]::before {
+    content: '';
+    position: absolute;
+    inset: var(--inset,0) 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--face);
+  }
+  .aui-button[data-raised][data-variant=default]::before {
+    --dot: linear-gradient(var(--rim) 0 0);
+    --h: repeating-linear-gradient(90deg,var(--rim) 0 3px,transparent 3px 6px);
+    --v: repeating-linear-gradient(var(--rim) 0 3px,transparent 3px 6px);
+    background: var(--dot) top left/3px 3px, var(--dot) bottom right/3px 3px,
+      var(--h) top left/100% 1px, var(--h) bottom left/100% 1px,
+      var(--v) left top/1px 100%, var(--v) right top/1px 100%;
+    background-repeat: no-repeat;
+  }
   .aui-button[data-raised][data-variant=danger] { --face: var(--danger); }
-  .aui-button[data-raised]:enabled {
-    box-shadow: 0 3px color-mix(in srgb,var(--face) 52%,var(--bg));
+  .aui-button[data-raised]:is([data-variant=primary],[data-variant=danger]) {
+    color: var(--bg);
+    --lift: 3px;
+    --floor: color-mix(in srgb,var(--face) 47%,var(--bg));
+  }
+  .aui-button[data-raised]:enabled::before { box-shadow: 0 var(--lift) var(--floor); }
+  @media (pointer:coarse) {
+    .aui-button[data-raised][data-variant] {
+      --inset: calc((44px - var(--height)) / 2);
+      min-height: 44px;
+      padding-block: var(--inset);
+    }
   }
   @media (hover:hover) {
-    .aui-button[data-raised]:enabled:hover { background: color-mix(in srgb,var(--face) 90%,var(--bg)); }
+    .aui-button[data-raised][data-variant=default]:enabled:hover { --rim: var(--accent); color: var(--accent); }
+    .aui-button[data-raised]:enabled:hover::before { filter: brightness(1.09); }
   }
-  .aui-button[data-raised]:enabled:active { transform: translateY(2px); box-shadow: none; }
+  .aui-button[data-raised]:enabled:active { transform: translateY(2px); }
+  .aui-button[data-raised]:enabled:active::before { box-shadow: none; }
   .aui-button[data-raised]:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
   @media (forced-colors:active) {
-    .aui-button[data-raised] { border: 1px solid ButtonText; }
+    .aui-button[data-raised]::before { border: 1px solid ButtonText; }
     .aui-button[data-raised]:focus-visible { outline-color: Highlight; }
   }
 </style>

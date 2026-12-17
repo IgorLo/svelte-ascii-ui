@@ -36,3 +36,18 @@ test('a missing source keeps its label inside a non-interactive quotation', () =
   expect(screen.queryByRole('link')).toBeNull();
   expect(screen.queryByRole('button')).toBeNull();
 });
+
+test('compact reply is accessible before the quote and responds to keyboard activation', async () => {
+  let opened = false;
+  render(Comment, {
+    ...base,
+    quote: { author: 'Kim', text: 'Tracks', href: '#first' },
+    reply: { label: 'Reply', expanded: false, onclick: () => { opened = true; } }
+  });
+  const button = screen.getByRole('button', { name: 'Reply' });
+  expect(button.getAttribute('aria-expanded')).toBe('false');
+  await userEvent.tab();
+  expect(document.activeElement).toBe(button);
+  await userEvent.keyboard('{Enter}');
+  expect(opened).toBe(true);
+});

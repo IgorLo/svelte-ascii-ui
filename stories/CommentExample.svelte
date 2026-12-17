@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Comment, Button, Textarea } from '../src/lib';
+  import { Comment, Textarea } from '../src/lib';
   import type { Size } from '../src/lib/types';
 
   let {
@@ -21,12 +21,10 @@
   {#if quote?.href === '#source'}
     <Comment id="source" author={quote.author ?? ''} time="13:02" {size}>{quote.text}</Comment>
   {/if}
-  <Comment {author} {time} {size} {avatar} {quote} {highlighted}>
+  <Comment {author} {time} {size} {avatar} {quote} {highlighted}
+    fallback={{ initials: author.slice(0, 1), background: '#9fdccd', color: '#21191e' }}
+    reply={{ label: replying ? 'Отменить' : 'Ответить', expanded: replying, onclick: () => replying = !replying }}>
     {text}
-    {#snippet actions()}
-      <Button size="s" label={replying ? 'Отменить' : 'Ответить'} aria-expanded={replying}
-        onclick={() => replying = !replying} />
-    {/snippet}
   </Comment>
   {#if replying}
     <Textarea aria-label="Ответ" placeholder="Напишите ответ" />
