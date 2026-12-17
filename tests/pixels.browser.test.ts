@@ -64,3 +64,20 @@ test('large avatar has a second step and supports custom initials', async () => 
   expect(avatar.textContent?.trim()).toBe('KL');
   expect(getComputedStyle(avatar).clipPath.split(',')).toHaveLength(20);
 });
+
+test('raised danger uses a distinct solid red with white text, preserving inline danger', async () => {
+  const view = render(Button, { variant: 'danger', label: 'Delete', raised: true });
+  const button = screen.getByRole('button');
+  button.parentElement?.classList.add('ascii-theme');
+  expect(getComputedStyle(button, '::before').backgroundColor).toBe('rgb(225, 34, 40)');
+  expect(getComputedStyle(button).color).toBe('rgb(255, 255, 255)');
+  await view.rerender({ raised: false });
+  expect(getComputedStyle(button).color).toBe('rgb(255, 182, 168)');
+});
+
+test('a pixel message bubble is decorative next to the button label', () => {
+  render(Button, { label: 'Write a comment', icon: 'message', variant: 'primary', raised: true });
+  const bubble = screen.getByRole('button', { name: 'Write a comment' }).querySelector('svg');
+  expect(bubble?.getAttribute('viewBox')).toBe('0 0 16 16');
+  expect(bubble?.getAttribute('aria-hidden')).toBe('true');
+});

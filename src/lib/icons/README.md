@@ -6,3 +6,4 @@ MIT © 2019 Gerrit Halfmann. The full notice is included in [LICENSE-Pixelartico
 
 The separate 12×12 editor paths in the same module are original library artwork. Redo and down mirror undo and up respectively.
 The 16×16 reply arrow is original library artwork.
+The 16×16 message bubble is original library artwork.

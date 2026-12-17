@@ -8,7 +8,7 @@
   let { children,label,icon,iconEnd,size='m',variant='default',loading=false,disabled=false,raised=false,fullWidth=false,type='button',class:className='',...rest }: Omit<HTMLButtonAttributes,'children'> & {children?:Snippet;label?:string;icon?:Snippet|IconName;iconEnd?:Snippet|IconName;size?:Size;variant?:'default'|'primary'|'danger';loading?:boolean;raised?:boolean;fullWidth?:boolean}=$props();
 </script>
 <button {...rest} {type} disabled={disabled||loading} aria-busy={loading || undefined} class={`aui-button ${className}`} data-size={size} data-variant={variant} data-raised={raised || undefined} style:width={fullWidth?'100%':undefined}>
-  {#if loading}<Loader {size} />{:else if icon}<span class="button-icon" aria-hidden="true">{#if typeof icon === 'string'}<Icon name={icon} />{:else}{@render icon()}{/if}</span>{/if}
+  {#if loading}<Loader {size} />{:else if icon}<span class="button-icon" style:--icon-size={icon === 'message' ? '16px' : undefined} aria-hidden="true">{#if typeof icon === 'string'}<Icon name={icon} />{:else}{@render icon()}{/if}</span>{/if}
   <span>{#if children}{@render children()}{:else}{label}{/if}</span>
   {#if iconEnd}<span class="button-icon" aria-hidden="true">{#if typeof iconEnd === 'string'}<Icon name={iconEnd} />{:else}{@render iconEnd()}{/if}</span>{/if}
 </button>
@@ -48,13 +48,17 @@
       var(--v) left top/1px 100%, var(--v) right top/1px 100%;
     background-repeat: no-repeat;
   }
-  .aui-button[data-raised][data-variant=danger] { --face: var(--danger); }
   .aui-button[data-raised]:is([data-variant=primary],[data-variant=danger]) {
     color: var(--bg);
     --lift: 3px;
     --floor: color-mix(in srgb,var(--face) 47%,var(--bg));
   }
   .aui-button[data-raised]:enabled::before { box-shadow: 0 var(--lift) var(--floor); }
+  .aui-button[data-raised][data-variant=danger] {
+    --face: var(--danger-fill,#e12228);
+    --floor: color-mix(in srgb,var(--face) 58%,black);
+    color: var(--on-danger-fill,#fff);
+  }
   @media (pointer:coarse) {
     .aui-button[data-raised][data-variant] {
       --inset: calc((44px - var(--height)) / 2);
@@ -64,7 +68,11 @@
   }
   @media (hover:hover) {
     .aui-button[data-raised][data-variant=default]:enabled:hover { --rim: var(--accent); color: var(--accent); }
-    .aui-button[data-raised]:enabled:hover::before { filter: brightness(1.09); }
+    .aui-button[data-raised]:not([data-variant=danger]):enabled:hover::before { filter: brightness(1.09); }
+    .aui-button[data-raised][data-variant=danger]:enabled:hover::before {
+      outline: 1px solid currentColor;
+      outline-offset: -2px;
+    }
   }
   .aui-button[data-raised]:enabled:active { transform: translateY(2px); }
   .aui-button[data-raised]:enabled:active::before { box-shadow: none; }

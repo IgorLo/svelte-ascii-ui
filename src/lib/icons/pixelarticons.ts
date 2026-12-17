@@ -28,6 +28,7 @@ const editorPaths = {
   grip: 'M3 1h2v2H3zm4 0h2v2H7zM3 5h2v2H3zm4 0h2v2H7zM3 9h2v2H3zm4 0h2v2H7z',
 } as const;
 export const iconPaths = { ...basePaths, ...editorPaths,
+  message: 'M2 1h12v1h1v1h1v8h-1v1h-1v1H7v1H5v1H2v-3H1v-1H0V3h1V2h1zM2 3v8h2v2h1v-1h1v-1h8V3zM4 6h2v2H4zM7 6h2v2H7zM10 6h2v2h-2z',
   reply: 'M6 2h2v4h4v2h2v2h1v4h-2v-2h-2v-2H8v4H6v-2H4v-2H2V8H0V6h2V5h2V4h2z', redo: editorPaths.undo, down: editorPaths.up };
 export function isEditorIcon(name: IconName) { return !Object.hasOwn(basePaths, name); }
 export type IconName = keyof typeof iconPaths;

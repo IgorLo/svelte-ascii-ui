@@ -13,3 +13,5 @@ export const Raised: Story = { args: { label: 'Сохранить', variant: 'pr
 export const RaisedSecondary: Story = { args: { label: 'Отмена', raised: true } };
 export const RaisedSmall: Story = { args: { ...RaisedSecondary.args, size: 's' } };
 export const RaisedLarge: Story = { args: { ...RaisedSecondary.args, size: 'l' } };
+export const WriteComment: Story = { args: { label: 'Написать комментарий', icon: 'message', variant: 'primary', raised: true } };
+export const RaisedDanger: Story = { args: { label: 'Удалить', variant: 'danger', raised: true } };

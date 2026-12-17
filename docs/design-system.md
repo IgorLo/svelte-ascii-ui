@@ -116,3 +116,5 @@ Marquee and reel movement follow playback and respect reduced motion. The reel i
 - Avatar uses a cropped square with stepped corners and a single initial as fallback. S, M and L measure 24, 32 and 48 CSS pixels. L uses two pixel steps at each corner. Use the same size for equivalent identities in a list.
 - Separate Comment frames with space for the two small corner crosses. Keep the optional reply action on the author row. A dashed accent rule marks a quoted source, including unavailable text. The author inherits the text font unless the host sets `--comment-author-font` on Theme. Highlight a new reply once, with a discrete change under reduced motion.
 - Keep image controls adjacent to the image and toolbar labels accessible when only icons are visible. Leave horizontal scrolling available on touch screens and avoid overlapping the compact bar with application navigation.
+
+Use Theme.colors.dangerFill and onDangerFill as a contrasting pair for raised destructive actions. The default red and white pair keeps the label legible on both light and dark themes. Inline errors and flat controls continue to use danger.
