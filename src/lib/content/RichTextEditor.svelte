@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { mount, onMount, unmount } from 'svelte';
+  import EditorBar from './EditorBar.svelte';
+  import EditorPhoto from './EditorPhoto.svelte';
   import { Editor, Node, mergeAttributes } from '@tiptap/core';
   import StarterKit from '@tiptap/starter-kit';
   import Button from '../Button.svelte';
@@ -7,6 +9,7 @@
   import { emptyRichTextDocument, type RichTextDocument, type RichTextImage, type RichTextLabels } from './rich-text';
 
   type Props = {
+    toolbar?: 'default' | 'compact';
     value?: RichTextDocument;
     onChange?: (value: RichTextDocument) => void;
     onImages?: (files: File[]) => Promise<RichTextImage[]>;
@@ -14,7 +17,8 @@
     label?: string;
     labels?: Partial<RichTextLabels>;
   };
-  let { value = emptyRichTextDocument(), onChange, onImages, onPendingChange, label = 'Post body', labels = {} }: Props = $props();
+  let { toolbar = 'default', value = emptyRichTextDocument(), onChange, onImages, onPendingChange, label = 'Post body', labels = {} }: Props = $props();
+  const compact = $derived(toolbar === 'compact');
   const componentId = $props.id();
   let surface: HTMLDivElement;
   let picker = $state<HTMLInputElement>();
@@ -30,6 +34,28 @@
     parseHTML() { return [{ tag: 'figure[data-rich-text-image]', contentElement: 'figcaption' }]; },
     renderHTML({ HTMLAttributes }) {
       return ['figure', { 'data-rich-text-image': '' }, ['img', mergeAttributes(HTMLAttributes)], ['figcaption', 0]];
+    },
+    addNodeView() {
+      return ({ node, getPos, editor: instance }) => {
+        const dom = document.createElement('figure');
+        dom.dataset.richTextImage = '';
+        const target = document.createElement('div');
+        target.contentEditable = 'false';
+        const contentDOM = document.createElement('figcaption');
+        dom.append(target, contentDOM);
+        const photo = mount(EditorPhoto, {
+          target, props: {
+            src: node.attrs.src, alt: node.attrs.alt, position: getPos, editor: instance,
+            options: () => ({ compact, labels, revision }),
+          },
+        });
+        return {
+          dom, contentDOM,
+          stopEvent: (event) => target.contains(event.target as globalThis.Node),
+          ignoreMutation: (event) => target.contains(event.target),
+          destroy: () => { void unmount(photo); },
+        };
+      };
     },
   });
 
@@ -51,6 +77,7 @@
       onUpdate: ({ editor: instance }) => { revision++; onChange?.({ version: 1, document: instance.getJSON() }); },
       onSelectionUpdate: () => { revision++; },
     });
+    revision++;
     return () => editor?.destroy();
   });
 
@@ -90,7 +117,15 @@
   }
 </script>
 
-<div class="rich-editor">
+<div class={['rich-editor', { compact }]} style:--caption={JSON.stringify(labels.caption ?? 'Add a caption…')}>
+  {#if onImages}
+    <input bind:this={picker} type="file" accept="image/*" multiple onchange={selectedFiles} hidden />
+  {/if}
+  {#if compact}
+    {#if editor}
+      <EditorBar {editor} {revision} {labels} {inserting} pick={onImages ? () => picker?.click() : undefined} />
+    {/if}
+  {:else}
   <Toolbar label={labels.formatting ?? 'Text formatting'}>
     <Button size="s" label={labels.bold ?? 'Bold'} aria-pressed={active('bold')} onclick={() => editor?.chain().focus().toggleBold().run()} />
     <Button size="s" label={labels.italic ?? 'Italic'} aria-pressed={active('italic')} onclick={() => editor?.chain().focus().toggleItalic().run()} />
@@ -100,7 +135,6 @@
     <Button size="s" label={labels.orderedList ?? 'Numbered list'} aria-pressed={active('orderedList')} onclick={() => editor?.chain().focus().toggleOrderedList().run()} />
     {#if onImages}
       <Button size="s" label={labels.addImages ?? 'Add images'} disabled={inserting} onclick={() => picker?.click()} />
-      <input bind:this={picker} type="file" accept="image/*" multiple onchange={selectedFiles} hidden />
     {/if}
   </Toolbar>
   <div class="link-row">
@@ -109,6 +143,7 @@
     <Button size="s" label={labels.applyLink ?? 'Apply link'} onclick={() => { if (linkUrl && editor) editor.chain().focus().extendMarkRange('link').setLink({ href: linkUrl }).run(); }} />
     <Button size="s" label={labels.removeLink ?? 'Remove link'} onclick={() => editor?.chain().focus().unsetLink().run()} />
   </div>
+  {/if}
   <div bind:this={surface} class="editor-surface"></div>
   {#if imageError}<p role="alert">{imageError}</p>{/if}
 </div>
@@ -122,4 +157,13 @@
   .editor-surface :global(figure) { margin: 1rem 0; }
   .editor-surface :global(img) { display: block; max-width: 100%; height: auto; }
   .editor-surface :global(figcaption) { min-height: 1.5em; font-size: .9em; }
+  .compact { grid-template-columns: minmax(0, 1fr); min-width: 0; align-items: start; }
+  .compact .editor-surface :global(.tiptap) { border: 0; padding: 0 .4rem; line-height: 1.8; caret-color: var(--accent); }
+  .compact :global(.tiptap a) { color: var(--accent); }
+  .compact :global(.tiptap blockquote) { margin-inline: 0; padding-left: 1em; border-left: 2px dashed var(--accent); }
+  .compact :global(.tiptap img) { margin: auto; }
+  .compact :global(.tiptap figure) { min-height: 4rem; text-align: center; }
+  .compact :global(.tiptap figure img) { max-height: 62vh; }
+  .compact :global(.tiptap figcaption) { padding-top: .5em; color: var(--muted); }
+  .compact :global(.tiptap figcaption:has(br:only-child))::before { content: var(--caption); pointer-events: none; }
 </style>
