@@ -1,5 +1,5 @@
 export type Palette = 'phosphor' | 'paper' | 'plum';
-export interface ThemeColors { background: string; surface: string; text: string; muted: string; accent: string; danger: string; warning: string }
+export interface ThemeColors { background: string; surface: string; text: string; muted: string; accent: string; danger: string; warning: string; dangerFill?: string; onDangerFill?: string }
 export const palettes: Record<Palette, ThemeColors> = {
   phosphor: { background:'#181c19',surface:'#202621',text:'#e2e6d9',muted:'#a7b29e',accent:'#c4ed83',danger:'#ffb6a8',warning:'#e6d99b' },
   paper: { background:'#eee9dc',surface:'#e4dece',text:'#2e332c',muted:'#5d6556',accent:'#465d36',danger:'#993e2e',warning:'#775515' },
@@ -12,6 +12,7 @@ export function asciiFrame(color: string, opacity = 1, stroke = 1): string {
 }
 export function themeStyle(colors: ThemeColors): string {
   const entries: Record<string,string> = {bg:colors.background,surface:colors.surface,text:colors.text,muted:colors.muted,accent:colors.accent,danger:colors.danger,warning:colors.warning,line:colors.muted,
+    'danger-fill': colors.dangerFill ?? '#c14e45', 'on-danger-fill': colors.onDangerFill ?? '#fff',
     'ascii-frame-compact':asciiFrame(colors.muted,1,1.4),'ascii-button-compact':asciiFrame(colors.muted,1,1.4),'ascii-accent-compact':asciiFrame(colors.accent,1,1.4),'ascii-error-compact':asciiFrame(colors.danger,1,1.4),
     'ascii-frame':asciiFrame(colors.muted),'ascii-muted':asciiFrame(colors.muted,.48),'ascii-button':asciiFrame(colors.muted,.85),'ascii-accent':asciiFrame(colors.accent),'ascii-error':asciiFrame(colors.danger),'ascii-focus':asciiFrame(colors.text,1,2.2)};
   return Object.entries(entries).map(([key,value])=>`--${key}:${value}`).join(';');

@@ -10,14 +10,14 @@ Public imports come from `svelte-ascii-ui`. Wrap the application or a section in
 | Feedback | Loader, Progress, Skeleton, Badge, Alert, Toast, EmptyState, DataState |
 | Overlays | Dialog, Drawer, Tooltip, Popover, DropdownMenu, ContextMenu |
 | Navigation | Tabs, Breadcrumbs, Pagination, Accordion, Collapsible, Toolbar |
-| Content | Article, Quote, Callout, Figure |
-| Media | MusicPlayer |
+| Content | Article, Quote, Callout, Figure, RichTextEditor, Comment |
+| Media | MusicPlayer, Avatar |
 | Effects | Background; createSineWaves and createAmbientWaves factories |
 
 ## Composition and state ownership
 
 - Components with a control `size` support `s`, `m`, `l`. Pass matching sizes to related controls; defaults remain component-owned. Dialog/Drawer window sizes and Article typography are separate.
-- Button `icon`/`iconEnd` accept `plus`, `minus`, `chevron-down`, `close`, `refresh`, `info`, or a Svelte snippet. IconButton accepts an `icon` name and requires its accessible `label`; custom `children` and `glyph` still work. Icon is decorative by default; supply `label` when it independently conveys information.
+- Button `icon`/`iconEnd` accept an exported `IconName` (including writing and image controls) or a Svelte snippet. IconButton accepts an `icon` name and requires its accessible `label`. Custom `children` and `glyph` still work. Icon is decorative by default. Supply `label` when it independently conveys information. Use raised for a compact outlined secondary button. Opt into the solid, shadowed primary action with `<Button variant="primary" raised label="Save" />`.
 
 - `bind:value` controls inputs and selection; checkboxes and switches use `bind:checked`. Checkbox also supports `bind:indeterminate`.
 - Range has independent `bind:lower` and `bind:upper` values. Progress takes a normalized 0–1 value.
@@ -26,12 +26,18 @@ Public imports come from `svelte-ascii-ui`. Wrap the application or a section in
 - Dialog/Drawer use `bind:open`, a required accessible title and header/body/footer snippets. Window size is separate from control size.
 - Figure has an optional expanded image dialog. Article's width is owned by the page; the demo limits it for readability.
 - Loader is decorative: put a text status or `aria-busy` on the loading region. Skeleton is hidden from assistive technology for the same reason.
-- Command palette and editor are composed examples, not additional monolithic dependencies.
+- Command palette and the form editor are composed examples. RichTextEditor is a reusable Tiptap-backed component; the host owns persistence and image processing.
 - Theme owns semantic colors and frame tokens. Snippets and callbacks are edited in code; serializable props have Storybook Controls.
 
 ## Deliberately excluded
 
 The current version does not include tables, drop zones, upload queues, galleries, specialized date/color inputs, clipboard/code-block tools or resizable-pane controllers. FileInput handles file selection; Figure handles images with optional expansion.
+
+## Rich text editor
+
+`RichTextEditor` emits `{ version: 1, document }` through `onChange`. The editor uses its `value` as initial content; remount it when selecting a different document, for example with a keyed block. The `onImages(files)` callback is supplied by the host and returns processed image sources in the same order. The host validates and persists those sources, handles retries, and may use `onPendingChange` to prevent navigation while processing is unfinished. Each image is a `figureImage` block with an editable caption; the caption is part of that block's document content. File selection and drop are supported. The editor does not upload or save content.
+
+The host must only render trusted or sanitized documents and validate link and image URLs before publication. Existing documents and future versions need an explicit migration contract; this increment only handles version 1. Accessibility on physical mobile devices and screen readers is not yet established. See Storybook **Content / RichTextEditor**.
 
 ## Verification
 
@@ -101,3 +107,13 @@ Music volume defaults to `0.4` and is normalized to 0–1. `clickSound` is optio
 Pass `labels` to translate individual visible and accessible strings; `MusicPlayerLabels` and the Storybook API are the complete reference. The cassette is one native modal: centered on wider screens and bottom-aligned at widths up to 600px, with focus containment, Escape/backdrop dismissal and focus return. Closing the cassette does not pause or recreate the music. Click the cassette reels, or focus them and press Enter/Space, to pause or resume the marquee and reel animation without stopping music. There is no separate animation transport icon; reduced-motion preferences disable animation. Multiple instances keep independent media and history; starting one does not automatically stop another.
 
 See **Media / MusicPlayer** for playlist, single-track, empty, long-title, shuffled, unavailable-audio and silent-feedback states, and **Media / MusicPlayer examples** for local Files and multiple instances. Automated browser checks cover real PCM playback, public controls, source replacement and ownership, modal focus and responsive composition. Physical mobile devices, screen readers and the consumer's own audio host require separate retesting.
+
+Use `toolbar="compact"` for a sticky icon bar (bottom through 760px, top above that). It scrolls horizontally on narrow screens. Keep the editor in the intended scrolling ancestor. Select text and open the link field, then press Enter to apply or Escape to cancel. Provide localized labels including those for undo, redo, links and image actions. Top-level images can be dragged by the grip. Use the up/down commands for keyboard access and precise moves. Captions travel with images. The preview, removal and history controls affect the local editing session. Deleting a block does not delete a stored asset.
+
+## Discussion
+
+Use `Avatar` with a name and optional image URL. A missing or failed image falls back to the initial. For colored initials supply a fallback object with background, contrasting color and optional initials (one or two characters). Set `decorative` beside a visible name. Wrap the component in the appropriate link or button when it opens a profile.
+
+`Comment` presents one message. Supply the author, a localized time, optional machine-readable datetime, content and an optional actions snippet for footer controls. Pass a reply object with label, onclick and optional expanded state to render the header action. Use fallback as on Avatar. For replies pass a short quote with an optional author and a local fragment href pointing to the original message. For unavailable originals pass only the explanatory text. Use `highlighted` for a newly inserted message. The application owns focus, scrolling, reply state, permissions, moderation and posting. See **Content / Comment** for examples.
+
+Use `icon="message"` with a visible action label on a comment composer trigger. The reply arrow remains reserved for replies to a specific message.

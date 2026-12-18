@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Theme, MusicPlayer, Button, Panel, Progress, Quote, Background, createSineWaves, Article, Badge, Link, Select, Drawer, Dialog, Checkbox, Slider, Range } from 'svelte-ascii-ui';
   import 'svelte-ascii-ui/styles.css';
+  import { Comment, Avatar, RichTextEditor } from 'svelte-ascii-ui';
   import 'svelte-ascii-ui/fonts.css';
   let count = $state(0);
   let sort = $state('author');
@@ -11,6 +12,12 @@
 <Theme style="--font-size:1.125rem;--text-weight:400;--article-font-size:1.09375rem">
   <main>
     <h1>Установленный пакет</h1>
+    <Avatar name="Sam" size="s" />
+    <Comment author="Morgan" time="10:15" quote={{ text: 'Original message' }}>
+      Reply text
+      {#snippet actions()}<Button raised variant="primary" icon="link" label="Copy link" />{/snippet}
+    </Comment>
+    <RichTextEditor toolbar="compact" />
     <MusicPlayer tracks={[{id:"demo",title:"Installed cassette player",src:"/music-demo.wav"}]} shuffle />
     <Panel title="Проверка зависимости"><Button label={`Счётчик: ${count}`} onclick={() => count++} /><Progress value={count / 10} label="Счётчик" /><Quote text="Компоненты импортированы из установленного tarball." /></Panel>
     <Article><p>Публичные настройки читаемого текста.</p><Link href="#source" size="inherit" label="Источник" /> <Badge size="inherit" label="Проверено" /></Article>
