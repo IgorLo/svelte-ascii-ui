@@ -1,4 +1,6 @@
 export { default as Theme } from './Theme.svelte';
+export { default as Avatar } from './media/Avatar.svelte';
+export { default as Comment } from './content/Comment.svelte';
 export { default as Button } from './Button.svelte';
 export { default as IconButton } from './IconButton.svelte';
 export { default as Icon } from './Icon.svelte';
@@ -18,6 +20,9 @@ export { default as Article } from './content/Article.svelte';
 export { default as Quote } from './content/Quote.svelte';
 export { default as Callout } from './content/Callout.svelte';
 export { default as Figure } from './content/Figure.svelte';
+export { default as RichTextEditor } from './content/RichTextEditor.svelte';
+export { emptyRichTextDocument } from './content/rich-text';
+export type { RichTextDocument, RichTextImage, RichTextLabels } from './content/rich-text';
 export { default as Background } from './effects/Background.svelte';
 export { createAmbientWaves,createSineWaves,defaultAsciiPattern } from './effects/ascii-patterns';
 export type { AsciiPattern,AsciiPatternContext,AsciiCell } from './effects/ascii-patterns';

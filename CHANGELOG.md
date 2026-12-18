@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0
+
+### Minor Changes
+
+- Add `RichTextEditor` with versioned documents, formatting, links, undo and redo, image controls and editable captions. Choose the compact toolbar for pixel icons and contextual link editing. Applications handle image processing and persistence. Tiptap is now a runtime dependency.
+- Compose discussions with `Comment` and `Avatar`. Use the pixel reply action, supply custom initials and colors, and display larger avatars with stepped corners.
+- Give `Button` an optional raised appearance in three sizes with fine dashed secondary outlines and filled primary actions. Raised danger buttons use brick red with white labels. Override the pair with `dangerFill` and `onDangerFill` on `Theme`. Existing flat button defaults and sizes stay unchanged.
+- Add a pixel message bubble to `Icon`.
+
 ## 0.4.0
 
 ### Minor Changes
