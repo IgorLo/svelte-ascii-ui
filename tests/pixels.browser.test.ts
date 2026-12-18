@@ -69,7 +69,7 @@ test('raised danger uses a distinct solid red with white text, preserving inline
   const view = render(Button, { variant: 'danger', label: 'Delete', raised: true });
   const button = screen.getByRole('button');
   button.parentElement?.classList.add('ascii-theme');
-  expect(getComputedStyle(button, '::before').backgroundColor).toBe('rgb(225, 34, 40)');
+  expect(getComputedStyle(button, '::before').backgroundColor).toBe('rgb(193, 78, 69)');
   expect(getComputedStyle(button).color).toBe('rgb(255, 255, 255)');
   await view.rerender({ raised: false });
   expect(getComputedStyle(button).color).toBe('rgb(255, 182, 168)');

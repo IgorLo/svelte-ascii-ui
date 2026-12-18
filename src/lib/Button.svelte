@@ -55,7 +55,7 @@
   }
   .aui-button[data-raised]:enabled::before { box-shadow: 0 var(--lift) var(--floor); }
   .aui-button[data-raised][data-variant=danger] {
-    --face: var(--danger-fill,#e12228);
+    --face: var(--danger-fill,#c14e45);
     --floor: color-mix(in srgb,var(--face) 58%,black);
     color: var(--on-danger-fill,#fff);
   }
